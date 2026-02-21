@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Employee</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <main class="container">
+    <h2>Edit Employee</h2>
+    <form class="form" method="POST" action="/editEmployee/<%= employee._id %>?_method=PATCH">
+      <label for="name">Name </label>
+      <input type="text" name="name" value="<%= employee.name %>" />
+      <label for="gender">Gender </label>
+
+      <label for="gender">Gender </label>
+      <div class="gender-group">
+        <label class="gender-option">
+          <input type="radio" name="gender" value="Female" <%=employee.gender==="Female" ? "checked" : "" %> />
+          Female
+        </label>
+        <label class="gender-option">
+          <input type="radio" name="gender" value="Male" <%=employee.gender==="Male" ? "checked" : "" %> />
+          Male
+        </label>
+        <label class="gender-option">
+          <input type="radio" name="gender" value="Other" <%=employee.gender==="Other" ? "checked" : "" %> />
+          Other
+        </label>
+
+      </div>
+
+      <label for="department">Department </label>
+      <input type="text" name="department" value="<%= employee.department %>" />
+      <label for="salary">Salary </label>
+      <input type="number" name="salary" value="<%= employee.salary %>" />
+      <label for="startDate">Start Date </label>
+      <label for="startDate">Start Date </label>
+      <input type="date" name="startDate" value="<%= new Date(employee.startDate).toISOString().slice(0,10) %>" />
+      <label for="notes">Notes</label>
+      <textarea name="notes"><%= employee.notes %></textarea>
+
+      <div class="actions">
+        <a class="btn secondary" href="/">Cancel</a>
+        <button class="btn" type="submit">Save</button>
+      </div>
+    </form>
+  </main>
+</body>
+
+</html>

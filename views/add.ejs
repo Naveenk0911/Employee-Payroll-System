@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Employee</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <main class="container">
+    <h2>Add Employee</h2>
+    <form class="form" method="POST" action="/addEmployee">
+      <label>Name <input type="text" name="name" required /></label>
+      
+      <label>Gender</label>
+      <div class="gender-group">
+        <label class="gender-option"><input type="radio" name="gender" value="Female" required /> Female</label>
+      <label class="gender-option"><input type="radio" name="gender" value="Male" /> Male</label>
+      <label class="gender-option"><input type="radio" name="gender" value="Other" /> Other</label>
+   
+      </div>
+
+      <label>Department <input type="text" name="department" required /></label>
+      <label>Salary <input type="number" name="salary" required /></label>
+      <label>Start Date <input type="date" name="startDate" required /></label>
+      <label>Notes <textarea name="notes"></textarea></label>
+
+      <div class="actions">
+        <a class="btn secondary" href="/">Cancel</a>
+        <button class="btn" type="submit">Submit</button>
+      </div>
+    </form>
+  </main>
+</body>
+
+</html>

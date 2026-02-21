@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Payroll</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <header class="topbar">
+    <h1>Employee Payroll</h1>
+    <a class="btn" href="/addEmployee">+ Add User</a>
+  </header>
+
+  <main class="container">
+    <h2>Employee Details</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Gender</th>
+          <th>Department</th>
+          <th>Salary</th>
+          <th>Start Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (allEmployes.length===0) { %>
+          <tr>
+            <td colspan="6">No employees found.</td>
+          </tr>
+          <% } %>
+            <% allEmployes.forEach(emp=> { %>
+              <tr>
+                <td>
+                  <%= emp.name %>
+                </td>
+                <td>
+                  <%= emp.gender %>
+                </td>
+                <td>
+                  <%= emp.department %>
+                </td>
+                <% let tax=emp.salary*.12 %>
+                  <td>
+                    <%= emp.salary-tax %>
+                  </td>
+                  <td>
+                    <%= new Date(emp.startDate).toLocaleDateString("en-GB",{
+                      day:"2-digit",
+                      month:"short",
+                      year:"numeric"
+                    }) %>
+                  </td>
+                  <td class="actionBtns">
+                    <a class="link" href="/editEmployee/<%= emp._id %>"><i class="fa-regular fa-pen-to-square"></i></a>
+                    <form action="/deleteEmployee/<%=emp.id %>?_method=DELETE" method="POST" class="delForm">
+
+                      <button class="delBtn" type="submit">
+
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </form>
+                  </td>
+              </tr>
+              <% }) %>
+      </tbody>
+    </table>
+  </main>
+
+
+</body>
+
+</html>
